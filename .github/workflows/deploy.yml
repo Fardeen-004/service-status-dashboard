@@ -38,9 +38,17 @@ jobs:
       - name: Validate JavaScript
         run: node --check app.js
 
-      - name: Validate Release Version
-        run: grep -q "Release v1" index.html
+      - name: Validate Dashboard
+        run: |
+          grep -q "Service Status Dashboard" index.html || {
+            echo "ERROR: Dashboard heading missing"
+            exit 1
+          }
 
+          grep -q 'id="incident-form"' index.html || {
+            echo "ERROR: Required incident-form is missing"
+            exit 1
+          }
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
 
