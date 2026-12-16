@@ -3,31 +3,176 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Service Status Dashboard - V1</title>
+
+    <title>Service Status Dashboard</title>
+
     <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
 
-    <header>
-        <h1>Service Status Dashboard</h1>
-        <p>Real-Time Service Health Monitoring</p>
-        <span class="version">Release v1.0</span>
+<div class="dashboard">
+
+    <!-- Header -->
+    <header class="header">
+
+        <div>
+            <h1>Service Status Dashboard</h1>
+            <p>IT Operations · Demo Environment</p>
+        </div>
+
+        <span class="release">Release v1</span>
+
     </header>
 
     <main>
-        <section class="dashboard">
-            <h2>Service Health Overview</h2>
 
-            <div class="service-container" id="serviceContainer">
-                <!-- Services will be displayed using JavaScript -->
+        <!-- Overall Status -->
+        <div class="overall-status">
+            <span class="status-dot">●</span>
+            Some services are affected
+        </div>
+
+        <!-- Summary Indicators -->
+        <section class="summary">
+
+            <div class="summary-card green">
+                <strong id="operational-count">1</strong>
+                <span>Operational</span>
             </div>
+
+            <div class="summary-card yellow">
+                <strong id="degraded-count">1</strong>
+                <span>Degraded</span>
+            </div>
+
+            <div class="summary-card red">
+                <strong id="outage-count">1</strong>
+                <span>Outage</span>
+            </div>
+
         </section>
+
+        <!-- Service Status -->
+        <section class="panel">
+
+            <div class="section-header">
+
+                <h2>Service status</h2>
+
+                <div class="filter-group">
+
+                    <label for="status-filter">
+                        Filter by status
+                    </label>
+
+                    <select id="status-filter">
+                        <option value="all">All statuses</option>
+                        <option value="operational">Operational</option>
+                        <option value="degraded">Degraded</option>
+                        <option value="outage">Outage</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Service</th>
+                            <th>Status</th>
+                            <th>Latest update</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="service-list">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p id="empty-message" class="empty-message" hidden>
+                No services match this status.
+            </p>
+
+        </section>
+
+        <!-- Incident Report -->
+        <section class="panel incident-panel">
+
+            <h2>Report an incident</h2>
+
+            <form id="incident-form" novalidate>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="service-select">
+                            Service
+                        </label>
+
+                        <select id="service-select" name="service">
+                            <option value="">
+                                Select a service
+                            </option>
+
+                            <option value="Employee Portal">
+                                Employee Portal
+                            </option>
+
+                            <option value="Payments API">
+                                Payments API
+                            </option>
+
+                            <option value="Notification Service">
+                                Notification Service
+                            </option>
+                        </select>
+
+                        <small id="service-error" class="error" role="alert"></small>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="incident-summary">
+                            Incident summary
+                        </label>
+
+                        <textarea
+                            id="incident-summary"
+                            name="summary"
+                            rows="3"
+                            placeholder="Describe what happened (10–120 characters)"
+                        ></textarea>
+
+                        <small id="summary-error" class="error" role="alert"></small>
+
+                    </div>
+
+                </div>
+
+                <button type="submit">
+                    Submit demo report
+                </button>
+
+                <p id="form-message" role="status" aria-live="polite"></p>
+
+            </form>
+
+        </section>
+
     </main>
 
-    <footer>
-        <p>DevOps Assignment 4 | Release v1.0</p>
-    </footer>
+</div>
 
-    <script src="app.js"></script>
+<script src="app.js"></script>
+
 </body>
 </html>

@@ -40,7 +40,7 @@ jobs:
 
       - name: Validate Release Version
         run: |
-          grep -q "Release v1.0" index.html
+           grep -q "Release v1" index.html
 
   deploy:
     name: Deploy to GitHub Pages
